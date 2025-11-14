@@ -1,0 +1,20 @@
+# Pustaka utama untuk Web App
+streamlit==1.51.0 
+
+# Pustaka untuk Data Wrangling
+pandas>=2.3.3 
+
+# Pustaka untuk Akuisisi Data (Scraping Play Store)
+google-play-scraper>=1.2.0
+
+# Pustaka untuk Analisis Data (NLP/Preprocessing)
+# Digunakan untuk membersihkan ulasan berbahasa Indonesia
+Sastrawi>=1.0.1
+nltk>=3.8.1 
+
+# Pustaka untuk Visualisasi Interaktif (Lebih baik dari Matplotlib biasa)
+plotly>=5.22.0
+
+
+
+#python -m pip install -r requirements.txt
