@@ -1,84 +1,37 @@
-# Simpan kode ini di C:\tugas akdat coursera\app.py
-
+# app.py (Halaman Utama / Selamat Datang)
 import streamlit as st
+import pandas as pd
+from data_model import initialize_session_state
 
 st.set_page_config(
-    page_title="Proyek Akuisisi Data Coursera",
-    layout="wide"
+    page_title="Aplikasi Analisis Sentimen Ulasan Kursus Coursera",
+    layout="wide",
+    initial_sidebar_state="expanded"
 )
 
-st.title("🎓 Aplikasi Analisis Data Coursera")
-st.markdown("Selamat datang di aplikasi web berbasis Python Anda!")
+# Inisialisasi state session yang diperlukan
+initialize_session_state()
 
-# Tambahkan placeholder untuk fitur wajib
-st.header("1. Input Data")
+# --- HEADER DAN NAVIGASI ---
+# Navigasi multi-page di Streamlit diatur secara otomatis oleh file di folder 'pages'.
+st.title("🎓 Aplikasi Analisis Sentimen Ulasan Kursus Coursera")
+st.subheader("Sistem Evaluasi Berbasis Machine Learning")
 
-# Input untuk jumlah ulasan
-review_count = st.number_input(
-    'Jumlah Ulasan yang Diambil (Maks 2000)', 
-    min_value=10, 
-    max_value=2000, 
-    value=500, 
-    step=100
-)
+st.markdown("""
+Selamat datang di aplikasi analisis data proyek Akuisisi Data Coursera. 
+Aplikasi ini dirancang untuk memproses ulasan kursus Coursera (simulasi) melalui empat tahapan utama:
 
-# Tombol Scraping
-if st.button("Jalankan Scraping Ulasan Coursera"):
-    # 1. Tampilkan status
-    with st.spinner(f'Mengambil {review_count} ulasan... ini mungkin memakan waktu.'):
-        try:
-            # 2. Jalankan scraping
-            result, _ = reviews(
-                'org.coursera.android',
-                lang='id', # Coba ambil ulasan dalam Bahasa Indonesia
-                country='id', 
-                sort=Sort.NEWEST,
-                count=review_count
-            )
-            
-            df_reviews = pd.DataFrame(result)
-            
-            # 3. Simpan data ke session state agar bisa digunakan di fitur lain
-            st.session_state['data_mentah'] = df_reviews
-            
-            st.success(f"✅ Berhasil mengambil {len(df_reviews)} ulasan!")
-            st.dataframe(df_reviews[['userName', 'score', 'at', 'content']].head())
-            
-        except Exception as e:
-            st.error(f"❌ Gagal saat scraping: {e}")
+1.  **Upload Data**: Memuat dataset ulasan kursus.
+2.  **Preprocessing**: Membersihkan teks ulasan (Case Folding, Stopword Removal, Stemming).
+3.  **Analisis**: Melatih model Machine Learning (Naive Bayes & SVM) dan mengevaluasi kinerjanya.
+4.  **Visualisasi**: Menampilkan dashboard interaktif dari hasil analisis sentimen.
 
-# Tampilkan status data saat ini (Opsional)
-if 'data_mentah' in st.session_state:
-    st.info(f"Data Mentah siap: {len(st.session_state['data_mentah'])} baris.")
+Silakan pilih halaman di sidebar untuk memulai.
+""")
 
-st.header("2. Preprocessing & Analisis Sentimen")
+st.image("https://placehold.co/800x200/4c77ba/ffffff?text=Coursera+Analytics+Dashboard")
 
-if 'data_mentah' in st.session_state:
-    if st.button("Lakukan Pembersihan & Analisis Sentimen"):
-        with st.spinner('Sedang membersihkan data dan melakukan analisis sentimen...'):
-            df = st.session_state['data_mentah'].copy()
-            
-            # 1. Fitur Classification Sederhana: Score Bintang
-            # Kita bisa anggap: 1/2 Bintang = Negatif, 3 Bintang = Netral, 4/5 Bintang = Positif
-            def get_sentiment(score):
-                if score <= 2:
-                    return 'Negatif'
-                elif score == 3:
-                    return 'Netral'
-                else:
-                    return 'Positif'
-            
-            df['Sentiment'] = df['score'].apply(get_sentiment)
-            
-            # 2. Simpan Data Bersih dan Hasil Analisis
-            st.session_state['data_analisis'] = df[['content', 'score', 'Sentiment']]
-            
-            st.success("✅ Pembersihan dan Analisis Sentimen Sederhana selesai!")
-            st.dataframe(st.session_state['data_analisis'].head())
+st.markdown("---")
+st.markdown("© 2025 Aplikasi Analisis Sentimen Ulasan Coursera - Tugas Besar Akuisisi Data")
 
-# Tampilkan status data analisis
-if 'data_analisis' in st.session_state:
-    st.info(f"Data Analisis siap: {len(st.session_state['data_analisis'])} baris.")
-
-st.header("3. Analisis dan Visualisasi")
-st.success("Visualisasi data akan ditampilkan di sini.")
+# Streamlit akan menampilkan halaman-halaman lain (dari folder pages/) di sidebar.
