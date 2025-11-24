@@ -15,6 +15,10 @@ nltk>=3.8.1
 # Pustaka untuk Visualisasi Interaktif (Lebih baik dari Matplotlib biasa)
 plotly>=5.22.0
 
+# # Instal playwright (browser automation library)
+# pip install playwright pandas
 
+# # Instal browser engine yang diperlukan (Chromium)
+# playwright install chromium
 
 #python -m pip install -r requirements.txt

@@ -1,6 +1,6 @@
 # pages/2_Preprocessing.py
 import streamlit as st
-from data_model import mock_preprocessing
+from data_model import run_preprocessing # Mengganti mock_preprocessing
 
 st.set_page_config(layout="wide")
 st.title("🧹 Preprocessing")
@@ -27,18 +27,19 @@ else:
         
         # 3. Stemming
         st.markdown("#### Stemming")
-        st.markdown("Mengubah kata ke bentuk dasarnya")
+        st.markdown("Mengubah kata ke bentuk dasarnya (Membutuhkan Sastrawi)")
         stemming = st.toggle("Aktifkan Stemming", value=False, key='st_toggle')
         
         st.markdown("---")
         
         # Tombol Mulai Preprocessing
-        if st.button("Mulai Preprocessing", type="primary", use_container_width=True):
+        # Mengganti use_container_width=True dengan width='stretch'
+        if st.button("Mulai Preprocessing", type="primary", width='stretch'):
             with st.spinner('Sedang melakukan pembersihan data sesuai konfigurasi...'):
-                df_clean = mock_preprocessing(
+                df_clean = run_preprocessing( # Menggunakan fungsi nyata
                     st.session_state['raw_data'], 
                     case_folding, 
-                    stopword_removal, 
+                    stopword_removal,
                     stemming
                 )
                 st.session_state['preprocessed_data'] = df_clean
@@ -49,17 +50,18 @@ else:
             st.subheader("Preview Data Setelah Preprocessing")
             df_display = st.session_state['preprocessed_data'].copy()
             st.dataframe(
-                df_display[['review_text', 'Sentiment', 'preprocessing_steps']].rename(columns={
-                    'review_text': 'Teks Ulasan', 
-                    'Sentiment': 'Sentimen (Mock)',
+                df_display[['review_text', 'cleaned_review', 'Sentiment_Label', 'preprocessing_steps']].rename(columns={
+                    'review_text': 'Teks Ulasan Mentah',
+                    'cleaned_review': 'Teks Ulasan Bersih',
+                    'Sentiment_Label': 'Label Sentimen Awal',
                     'preprocessing_steps': 'Langkah Preprocessing'
                 }),
-                use_container_width=True,
+                width='stretch', # Mengganti use_container_width=True
                 hide_index=True
             )
             
             # Tombol Lanjut ke Analisis
-            if st.button("Lanjut ke Analisis", use_container_width=True):
+            if st.button("Lanjut ke Analisis", width='stretch'): # Mengganti use_container_width=True
                 st.info("Silakan gunakan sidebar untuk navigasi ke halaman **Analisis**.")
 
 st.markdown("---")
