@@ -14,7 +14,7 @@ initialize_session_state()
 
 # --- HEADER DAN NAVIGASI ---
 # Navigasi multi-page di Streamlit diatur secara otomatis oleh file di folder 'pages'.
-st.title("🎓 Aplikasi Analisis Sentimen Ulasan Kursus Coursera")
+st.title("Aplikasi Analisis Sentimen Ulasan Kursus Coursera")
 st.subheader("Sistem Evaluasi Berbasis Machine Learning")
 
 st.markdown("""

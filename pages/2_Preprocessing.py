@@ -3,7 +3,7 @@ import streamlit as st
 from data_model import run_preprocessing # Mengganti mock_preprocessing
 
 st.set_page_config(layout="wide")
-st.title("🧹 Preprocessing")
+st.title("Preprocessing")
 
 if st.session_state['raw_data'] is None:
     st.error("Data belum dimuat. Silakan kembali ke halaman **Upload Data**.")

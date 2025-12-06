@@ -4,7 +4,7 @@ import pandas as pd
 from data_model import run_train_and_evaluate_models # Mengganti mock_train_and_evaluate_models
 
 st.set_page_config(layout="wide")
-st.title("📈 Analisis")
+st.title("Analisis")
 
 if st.session_state['preprocessed_data'] is None:
     st.error("Preprocessing data belum selesai. Silakan kembali ke halaman **Preprocessing**.")

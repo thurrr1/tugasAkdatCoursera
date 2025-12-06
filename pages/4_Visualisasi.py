@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 import io
 
 st.set_page_config(layout="wide")
-st.title("📊 Visualisasi")
+st.title("Visualisasi")
 
 if st.session_state['sentiment_results'] is None:
     st.error("Analisis model belum selesai. Silakan kembali ke halaman **Analisis**.")

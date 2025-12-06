@@ -4,14 +4,14 @@ import pandas as pd
 from data_model import scrape_coursera_reviews # Diubah
 
 st.set_page_config(layout="wide")
-st.title("📤 Akuisisi Data")
+st.title("Akuisisi Data")
 st.subheader("Akuisisi Data Ulasan Coursera (via Google Play Store)")
 
 # --- Konten Utama (Diubah menjadi form Scraping Stabil) ---
 with st.container(border=True):
     st.markdown("#### Konfigurasi Data Acquisition")
     
-    st.info("⚠️ Untuk menghindari kegagalan 'requests/BeautifulSoup' dan 'Playwright', kami menggunakan scraping yang stabil dari Ulasan Aplikasi Coursera di Google Play Store.")
+    st.info("Untuk menghindari kegagalan 'requests/BeautifulSoup' dan 'Playwright', kami menggunakan scraping yang stabil dari Ulasan Aplikasi Coursera di Google Play Store.")
     
     # Input ID Aplikasi Coursera
     app_id = st.text_input(
