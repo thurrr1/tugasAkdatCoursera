@@ -1,22 +1,9 @@
-
 streamlit>=1.51.0
 pandas>=2.3.3
 google-play-scraper>=1.2.0
-NLTK: Untuk tokenization dan stopword data umum (Inggris/Indonesia)
-
 nltk>=3.8.1
-
-Sastrawi: Untuk Stemming Bahasa Indonesia
-
 Sastrawi>=1.0.1
-Scikit-learn: Untuk TF-IDF, Naive Bayes, SVM, dan evaluasi metrik
-
 scikit-learn>=1.4.2
-Plotly: Untuk Pie Chart interaktif
-
 plotly>=5.22.0
-
-WordCloud dan Matplotlib: Untuk visualisasi Word Cloud
-
 wordcloud>=1.9.3
 matplotlib>=3.9.0
