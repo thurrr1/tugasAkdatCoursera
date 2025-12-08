@@ -1,8 +1,3 @@
-requirements.txt
-
-Daftar pustaka yang diperlukan untuk menjalankan Aplikasi Analisis Sentimen Coursera
-
---- Pustaka utama untuk Web App ---
 
 streamlit>=1.51.0
 
