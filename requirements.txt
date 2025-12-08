@@ -1,16 +1,7 @@
 
 streamlit>=1.51.0
-
---- Pustaka untuk Data Wrangling ---
-
 pandas>=2.3.3
-
---- Pustaka untuk Akuisisi Data (Scraping Play Store) ---
-
 google-play-scraper>=1.2.0
-
---- Pustaka untuk Analisis Data (NLP/Preprocessing) ---
-
 NLTK: Untuk tokenization dan stopword data umum (Inggris/Indonesia)
 
 nltk>=3.8.1
@@ -18,15 +9,9 @@ nltk>=3.8.1
 Sastrawi: Untuk Stemming Bahasa Indonesia
 
 Sastrawi>=1.0.1
-
---- Pustaka untuk Machine Learning (Model & Feature Extraction) ---
-
 Scikit-learn: Untuk TF-IDF, Naive Bayes, SVM, dan evaluasi metrik
 
 scikit-learn>=1.4.2
-
---- Pustaka untuk Visualisasi ---
-
 Plotly: Untuk Pie Chart interaktif
 
 plotly>=5.22.0
